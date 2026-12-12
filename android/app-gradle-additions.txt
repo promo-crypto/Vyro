@@ -1,0 +1,13 @@
+=== android/build.gradle (root) -> allprojects/repositories ও buildscript এ যোগ করুন ===
+maven { url 'https://jitpack.io' }
+
+=== android/app/build.gradle -> defaultConfig এ ===
+minSdkVersion 26        // Android 8.0+
+ndk { abiFilters "arm64-v8a" }
+
+=== android/app/build.gradle -> dependencies এ ===
+implementation("com.github.pedroSG94.RootEncoder:library:2.5.5")
+implementation("androidx.security:security-crypto:1.1.0-alpha06")
+
+=== MainApplication.kt -> getPackages() এ ===
+add(StreamPackage())
